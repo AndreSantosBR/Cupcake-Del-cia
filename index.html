@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cupcake Delícia - Loja Online</title>
+    <!-- Adicionando Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Estilos CSS do Projeto (Adaptado para Tailwind-like simplicity e mobile) */
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fce4ec; /* Rosa claro para o tema cupcake */
+            color: #333;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #ff8a80; /* Vermelho claro/rosa */
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+        }
+
+        .carrinho-button {
+            background-color: #e91e63;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .carrinho-button:hover {
+            background-color: #d81b60;
+            transform: translateY(-1px);
+        }
+
+        #produtos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .cupcake-card {
+            background-color: white;
+            border: 1px solid #ffcdd2;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            margin: 10px;
+            padding: 20px;
+            text-align: center;
+            width: 100%;
+            max-width: 250px;
+            transition: transform 0.3s;
+        }
+
+        .cupcake-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .cupcake-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .cupcake-card h3 {
+            color: #e91e63;
+            margin: 10px 0;
+            font-size: 1.2rem;
+        }
+
+        .cupcake-card p {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .cupcake-card button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+
+        .cupcake-card button:hover {
+            background-color: #45a049;
+        }
+
+        /* ------------------ ESTILOS DO MODAL DO CARRINHO (SIDEBAR) ------------------ */
+
+        .carrinho-modal {
+            height: 100%;
+            width: 0; 
+            position: fixed;
+            z-index: 200;
+            top: 0;
+            right: 0;
+            background-color: white;
+            overflow-x: hidden;
+            transition: 0.5s;
+            box-shadow: -4px 0 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .carrinho-modal.aberto {
+            width: 300px; /* Largura aberta em mobile */
+        }
+
+        .modal-conteudo {
+            position: relative;
+            padding: 20px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #ffcdd2;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .modal-header h2 {
+            color: #e91e63;
+        }
+
+        .fechar-btn {
+            font-size: 35px;
+            font-weight: bold;
+            color: #ff8a80;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .lista-itens {
+            flex-grow: 1; 
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .carrinho-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #f0f0f0;
+            border-radius: 8px;
+            gap: 10px;
+        }
+
+        .item-imagem {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .item-detalhes {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .item-detalhes p {
+            margin: 0;
+            font-size: 0.85em;
+        }
+
+        .item-detalhes .item-nome {
+            font-weight: bold;
+            color: #e91e63;
+        }
+
+        .item-total {
+            font-weight: bold;
+            color: #333;
+            font-size: 0.9em !important;
+        }
+
+        .item-acoes {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            align-items: center;
+        }
+        
+        .remover-btn, .remover-btn-unidade, .adicionar-btn-unidade {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            padding: 5px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.7em;
+            width: 30px;
+            transition: background-color 0.2s;
+        }
+
+        .adicionar-btn-unidade {
+            background-color: #4CAF50;
+        }
+
+        .remover-btn:hover { background-color: #d32f2f; }
+        .adicionar-btn-unidade:hover { background-color: #45a049; }
+        .remover-btn-unidade:hover { background-color: #d32f2f; }
+
+
+        .carrinho-vazio {
+            text-align: center;
+            color: #999;
+            padding: 20px;
+        }
+
+        .modal-footer {
+            border-top: 2px solid #ffcdd2;
+            padding-top: 15px;
+        }
+
+        .carrinho-resumo p {
+            display: flex;
+            justify-content: space-between;
+            margin: 5px 0;
+        }
+
+        .total-final {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #e91e63 !important;
+        }
+
+        .finalizar-btn {
+            width: 100%;
+            background-color: #e91e63;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .finalizar-btn:hover:not(:disabled) {
+            background-color: #d81b60;
+        }
+
+        .finalizar-btn:disabled {
+            background-color: #f06292;
+            cursor: not-allowed;
+        }
+
+        /* Responsividade para Desktop */
+        @media (min-width: 600px) {
+            .carrinho-modal.aberto {
+                width: 380px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🧁 Cupcake Delícia</h1>
+        <!-- Botão para abrir o carrinho -->
+        <button id="abrir-carrinho" class="carrinho-button">
+            <i class="fas fa-shopping-cart"></i> Carrinho (<span id="contador-carrinho">0</span>) | R$ <span id="total-carrinho">0.00</span>
+        </button>
+    </header>
+
+    <main id="produtos">
+        <!-- Os produtos serão adicionados aqui pelo JavaScript -->
+    </main>
+
+    <!-- Modal do Carrinho (Sidebar) -->
+    <div id="carrinho-modal" class="carrinho-modal">
+        <div class="modal-conteudo">
+            <div class="modal-header">
+                <h2>Seu Carrinho</h2>
+                <button id="fechar-carrinho" class="fechar-btn">&times;</button>
+            </div>
+            
+            <!-- Lista de itens do carrinho -->
+            <div id="itens-carrinho" class="lista-itens">
+                <p class="carrinho-vazio">Seu carrinho está vazio.</p>
+            </div>
+            
+            <div class="modal-footer">
+                <div class="carrinho-resumo">
+                    <p>Subtotal: R$ <span id="subtotal-carrinho">0.00</span></p>
+                    <p class="total-final">Total: R$ <span id="total-final-carrinho">0.00</span></p>
+                </div>
+                <button class="finalizar-btn" disabled>Finalizar Compra</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dados dos Cupcakes
+        // URLs de placeholder para garantir que o projeto funcione sem os arquivos .jpg
+        const produtos = [
+            { id: 1, nome: "Cupcake de Baunilha", preco: 7.50, imagem: "https://placehold.co/250x180/fff3e0/e91e63?text=Baunilha" },
+            { id: 2, nome: "Cupcake de Chocolate", preco: 8.00, imagem: "https://placehold.co/250x180/4e342e/ffffff?text=Chocolate" },
+            { id: 3, nome: "Cupcake Red Velvet", preco: 9.50, imagem: "https://placehold.co/250x180/c62828/ffffff?text=Red+Velvet" },
+            { id: 4, nome: "Cupcake de Limão", preco: 7.00, imagem: "https://placehold.co/250x180/cddc39/333333?text=Limão" }
+        ];
+
+        // Estado do Carrinho: Armazenaremos IDs e quantidades
+        let carrinho = {}; // Ex: { 1: 2, 3: 1 } -> 2x Baunilha, 1x Red Velvet
+
+        // Elementos da UI
+        const produtosContainer = document.getElementById('produtos');
+        const contadorCarrinhoSpan = document.getElementById('contador-carrinho');
+        const totalCarrinhoSpan = document.getElementById('total-carrinho');
+        const carrinhoModal = document.getElementById('carrinho-modal');
+        const abrirCarrinhoBtn = document.getElementById('abrir-carrinho');
+        const fecharCarrinhoBtn = document.getElementById('fechar-carrinho');
+        const itensCarrinhoDiv = document.getElementById('itens-carrinho');
+        const subtotalCarrinhoSpan = document.getElementById('subtotal-carrinho');
+        const totalFinalCarrinhoSpan = document.getElementById('total-final-carrinho');
+        const finalizarBtn = document.querySelector('.finalizar-btn');
+
+        // ---------------------- FUNÇÕES DE RENDERIZAÇÃO ----------------------
+
+        /**
+         * Renderiza o cartão de um cupcake na página principal.
+         * @param {object} produto - O objeto do produto.
+         */
+        function criarCardProduto(produto) {
+            const card = document.createElement('div');
+            card.classList.add('cupcake-card');
+            card.innerHTML = `
+                <img src="${produto.imagem}" alt="${produto.nome}" class="cupcake-img">
+                <h3>${produto.nome}</h3>
+                <p>R$ ${produto.preco.toFixed(2)}</p>
+                <button onclick="adicionarAoCarrinho(${produto.id})">Adicionar ao Carrinho</button>
+            `;
+            produtosContainer.appendChild(card);
+        }
+
+        /**
+         * Renderiza os itens dentro do modal do carrinho.
+         */
+        function renderizarItensCarrinho() {
+            itensCarrinhoDiv.innerHTML = '';
+            
+            const itensEmEstoque = Object.keys(carrinho).length;
+
+            if (itensEmEstoque === 0) {
+                itensCarrinhoDiv.innerHTML = '<p class="carrinho-vazio">Seu carrinho está vazio.</p>';
+                finalizarBtn.disabled = true;
+                return;
+            }
+            
+            finalizarBtn.disabled = false;
+
+            Object.keys(carrinho).forEach(produtoIdStr => {
+                const produtoId = parseInt(produtoIdStr);
+                const quantidade = carrinho[produtoId];
+                const produto = produtos.find(p => p.id === produtoId);
+                
+                if (produto && quantidade > 0) {
+                    const subtotal = produto.preco * quantidade;
+                    
+                    const itemElement = document.createElement('div');
+                    itemElement.classList.add('carrinho-item');
+                    itemElement.innerHTML = `
+                        <img src="${produto.imagem}" alt="${produto.nome}" class="item-imagem">
+                        <div class="item-detalhes">
+                            <p class="item-nome">${produto.nome}</p>
+                            <p>Qtd: ${quantidade} x R$ ${produto.preco.toFixed(2)}</p>
+                            <p class="item-total">Total: R$ ${subtotal.toFixed(2)}</p>
+                        </div>
+                        <!-- Botões de Ação -->
+                        <div class="item-acoes">
+                            <button class="remover-btn-unidade" onclick="removerUnidade(${produtoId})" title="Remover Unidade"><i class="fas fa-minus"></i></button>
+                            <button class="adicionar-btn-unidade" onclick="adicionarAoCarrinho(${produtoId})" title="Adicionar Unidade"><i class="fas fa-plus"></i></button>
+                            <button class="remover-btn" onclick="removerItemCompleto(${produtoId})" title="Remover item completo"><i class="fas fa-trash-alt"></i></button>
+                        </div>
+                    `;
+                    itensCarrinhoDiv.appendChild(itemElement);
+                }
+            });
+        }
+
+        /**
+         * Calcula e atualiza os totais no header e no modal.
+         */
+        function atualizarTotais() {
+            let totalItens = 0;
+            let valorTotal = 0;
+
+            Object.keys(carrinho).forEach(id => {
+                const produtoId = parseInt(id);
+                const quantidade = carrinho[produtoId];
+                const produto = produtos.find(p => p.id === produtoId);
+
+                if (produto) {
+                    valorTotal += produto.preco * quantidade;
+                    totalItens += quantidade;
+                }
+            });
+
+            // Atualiza o Header
+            contadorCarrinhoSpan.textContent = totalItens;
+            totalCarrinhoSpan.textContent = valorTotal.toFixed(2);
+            
+            // Atualiza o Modal
+            subtotalCarrinhoSpan.textContent = valorTotal.toFixed(2);
+            totalFinalCarrinhoSpan.textContent = valorTotal.toFixed(2);
+        }
+
+        // ---------------------- FUNÇÕES DE AÇÃO ----------------------
+
+        /**
+         * Adiciona uma unidade de um produto ao carrinho.
+         * @param {number} produtoId - ID do produto.
+         */
+        function adicionarAoCarrinho(produtoId) {
+            carrinho[produtoId] = (carrinho[produtoId] || 0) + 1;
+            atualizarTotais();
+            renderizarItensCarrinho();
+        }
+
+        /**
+         * Remove uma unidade do produto do carrinho.
+         * Se a quantidade chegar a zero, remove o produto do objeto carrinho.
+         * @param {number} produtoId - ID do produto.
+         */
+        function removerUnidade(produtoId) {
+            if (carrinho[produtoId] > 1) {
+                carrinho[produtoId] -= 1;
+            } else if (carrinho[produtoId] === 1) {
+                delete carrinho[produtoId]; // Remove o item se a quantidade for 1
+            }
+            atualizarTotais();
+            renderizarItensCarrinho();
+        }
+
+        /**
+         * Remove todas as unidades de um produto do carrinho.
+         * @param {number} produtoId - ID do produto.
+         */
+        function removerItemCompleto(produtoId) {
+            delete carrinho[produtoId];
+            atualizarTotais();
+            renderizarItensCarrinho();
+        }
+
+        // ---------------------- FUNÇÕES DE MODAL ----------------------
+
+        function abrirCarrinho() {
+            carrinhoModal.classList.add('aberto');
+        }
+
+        function fecharCarrinho() {
+            carrinhoModal.classList.remove('aberto');
+        }
+
+        // ---------------------- INICIALIZAÇÃO ----------------------
+
+        function inicializar() {
+            // Carrega os produtos na tela
+            produtos.forEach(criarCardProduto);
+            
+            // Adiciona Listeners para abrir/fechar o modal
+            abrirCarrinhoBtn.addEventListener('click', abrirCarrinho);
+            fecharCarrinhoBtn.addEventListener('click', fecharCarrinho);
+            
+            // Opcional: Fechar o modal clicando fora dele
+            window.addEventListener('click', (event) => {
+                if (event.target === carrinhoModal) {
+                    fecharCarrinho();
+                }
+            });
+
+            // Inicializa os totais e a lista do carrinho (vazia)
+            atualizarTotais();
+            renderizarItensCarrinho();
+        }
+
+        // Inicia a aplicação ao carregar o script
+        inicializar();
+    </script>
+</body>
+</html>

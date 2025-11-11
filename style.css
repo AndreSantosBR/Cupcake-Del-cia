@@ -1,0 +1,277 @@
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #fce4ec; /* Rosa claro para o tema cupcake */
+    color: #333;
+}
+
+header {
+    background-color: #ff8a80; /* Vermelho claro/rosa */
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.carrinho-button {
+    background-color: #e91e63;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.carrinho-button:hover {
+    background-color: #d81b60;
+    transform: translateY(-1px);
+}
+
+#produtos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+.cupcake-card {
+    background-color: white;
+    border: 1px solid #ffcdd2;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    margin: 15px;
+    padding: 20px;
+    text-align: center;
+    width: 250px;
+    transition: transform 0.3s;
+}
+
+.cupcake-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.cupcake-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.cupcake-card h3 {
+    color: #e91e63;
+    margin: 10px 0;
+    font-size: 1.5em;
+}
+
+.cupcake-card p {
+    font-size: 1.3em;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.cupcake-card button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1em;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+}
+
+.cupcake-card button:hover {
+    background-color: #45a049;
+}
+
+/* ------------------ ESTILOS DO MODAL DO CARRINHO (SIDEBAR) ------------------ */
+
+.carrinho-modal {
+    height: 100%;
+    width: 0; /* Começa fechado */
+    position: fixed;
+    z-index: 200;
+    top: 0;
+    right: 0;
+    background-color: white;
+    overflow-x: hidden;
+    transition: 0.5s;
+    box-shadow: -4px 0 8px rgba(0, 0, 0, 0.2);
+}
+
+.carrinho-modal.aberto {
+    width: 350px; /* Largura aberta */
+}
+
+.modal-conteudo {
+    position: relative;
+    padding: 20px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #ffcdd2;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.modal-header h2 {
+    color: #e91e63;
+}
+
+.fechar-btn {
+    font-size: 35px;
+    font-weight: bold;
+    color: #ff8a80;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.lista-itens {
+    flex-grow: 1; /* Permite que a lista de itens ocupe o espaço disponível */
+    overflow-y: auto;
+    padding-right: 5px; /* Espaço para a barra de rolagem */
+}
+
+.carrinho-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 10px;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    gap: 10px;
+}
+
+.item-imagem {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.item-detalhes {
+    flex-grow: 1;
+}
+
+.item-detalhes p {
+    margin: 3px 0;
+    font-size: 0.9em;
+}
+
+.item-detalhes .item-nome {
+    font-weight: bold;
+    color: #e91e63;
+}
+
+.item-total {
+    font-weight: bold;
+    color: #333;
+}
+
+.remover-btn, .remover-btn-unidade, .adicionar-btn-unidade {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    padding: 5px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8em;
+    margin-left: 5px;
+    transition: background-color 0.2s;
+}
+
+.adicionar-btn-unidade {
+    background-color: #4CAF50;
+}
+
+.remover-btn:hover {
+    background-color: #d32f2f;
+}
+
+.adicionar-btn-unidade:hover {
+    background-color: #45a049;
+}
+
+.remover-btn-unidade:hover {
+    background-color: #d32f2f;
+}
+
+.carrinho-vazio {
+    text-align: center;
+    color: #999;
+    padding: 20px;
+}
+
+.modal-footer {
+    border-top: 2px solid #ffcdd2;
+    padding-top: 15px;
+}
+
+.carrinho-resumo p {
+    display: flex;
+    justify-content: space-between;
+    margin: 5px 0;
+}
+
+.total-final {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #e91e63 !important;
+}
+
+.finalizar-btn {
+    width: 100%;
+    background-color: #e91e63;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.finalizar-btn:hover:not(:disabled) {
+    background-color: #d81b60;
+}
+
+.finalizar-btn:disabled {
+    background-color: #f06292;
+    cursor: not-allowed;
+}
+
+/* Responsividade básica */
+@media (max-width: 600px) {
+    .carrinho-modal.aberto {
+        width: 100%;
+    }
+    header {
+        padding: 15px 20px;
+    }
+    .carrinho-button {
+        font-size: 0.9em;
+    }
+}
