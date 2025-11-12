@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cupcake Delícia - Cadastro de Clientes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* ==================================== */
+        /* ESTILOS BASE (MANTENDO A CONSISTÊNCIA) */
+        /* ==================================== */
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fce4ec; /* Rosa claro para o tema cupcake */
+            color: #333;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #ff8a80; /* Vermelho claro/rosa */
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+        }
+
+        .carrinho-button {
+            background-color: #e91e63;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none; /* Adicionado para o link de botão */
+        }
+
+        .carrinho-button:hover {
+            background-color: #d81b60;
+            transform: translateY(-1px);
+        }
+
+        /* ==================================== */
+        /* ESTILOS DO FORMULÁRIO DE CADASTRO */
+        /* ==================================== */
+
+        /* Container principal */
+        #cadastro {
+            display: flex;
+            justify-content: center;
+            padding: 30px 20px;
+        }
+
+        .form-container {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            width: 100%;
+            max-width: 600px; /* Largura máxima para formulários */
+        }
+
+        .form-container h2 {
+            color: #e91e63; /* Cor dos títulos de cupcake */
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            border-bottom: 2px solid #ffcdd2;
+            padding-bottom: 10px;
+        }
+
+        /* Fieldset e Legenda */
+        fieldset {
+            border: 1px solid #ffcdd2; /* Borda leve rosa */
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        legend {
+            color: #ff8a80; /* Cor do header */
+            font-weight: bold;
+            padding: 0 10px;
+            font-size: 1.1rem;
+        }
+
+        /* Labels e Inputs de Texto/Email/Senha */
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input[type="text"], 
+        input[type="email"], 
+        input[type="password"],
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box; 
+            font-size: 1em;
+        }
+        
+        /* Input de Foto/Arquivo */
+        input[type="file"] {
+            width: 100%;
+            padding: 10px 0; /* Menos padding lateral para inputs file */
+            margin-bottom: 10px;
+            box-sizing: border-box; 
+            font-size: 1em;
+            border: none; /* Remove a borda padrão para input[type="file"] */
+            border-radius: 0;
+        }
+
+
+        /* Campo de grupo para número e bairro (layout em coluna no mobile) */
+        .field-group {
+            display: flex;
+            gap: 20px;
+        }
+        .field-group > div {
+            flex: 1;
+        }
+
+        /* Checkbox (Preferências) */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin-right: 10px;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            font-weight: normal;
+            display: inline;
+            cursor: pointer;
+        }
+
+        /* Botão de Submissão */
+        .submit-btn {
+            width: 100%;
+            background-color: #4CAF50; /* Cor de sucesso/adição ao carrinho */
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #45a049;
+        }
+
+        small {
+            display: block;
+            margin-bottom: 15px;
+            color: #888;
+            font-size: 0.9em;
+            margin-left: 5px;
+        }
+
+        /* Responsividade */
+        @media (max-width: 600px) {
+            .form-container {
+                padding: 20px;
+            }
+            .field-group {
+                flex-direction: column;
+                gap: 0;
+            }
+            .field-group > div {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🧁 Cupcake Delícia</h1>
+        <a href="index.html" class="carrinho-button">
+            <i class="fas fa-arrow-left"></i> Voltar à Loja
+        </a>
+    </header>
+
+    <main id="cadastro">
+        <div class="form-container">
+            <h2>Cadastro de Clientes</h2>
+            <form id="form-cadastro">
+                
+                <fieldset>
+                    <legend><i class="fas fa-user"></i> Informações Pessoais</legend>
+                    
+                    <label for="nome">Nome Completo:</label>
+                    <input type="text" id="nome" name="nome" required>
+
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+
+                    <label for="senha">Senha:</label>
+                    <input type="password" id="senha" name="senha" required>
+
+                    <label for="foto">Foto de Perfil:</label>
+                    <input type="file" id="foto" name="foto" accept="image/*">
+                </fieldset>
+
+                <fieldset>
+                    <legend><i class="fas fa-map-marker-alt"></i> Endereço de Entrega</legend>
+                    
+                    <label for="cep">CEP:</label>
+                    <input type="text" id="cep" name="cep" placeholder="Ex: 00000-000" required>
+                    
+                    <label for="rua">Rua/Avenida:</label>
+                    <input type="text" id="rua" name="rua" required>
+
+                    <div class="field-group">
+                        <div>
+                            <label for="numero">Número:</label>
+                            <input type="text" id="numero" name="numero" required>
+                        </div>
+                        <div>
+                            <label for="bairro">Bairro:</label>
+                            <input type="text" id="bairro" name="bairro" required>
+                        </div>
+                    </div>
+                    
+                    <label for="cidade">Cidade:</label>
+                    <input type="text" id="cidade" name="cidade" required>
+                    
+                    <label for="estado">Estado:</label>
+                    <input type="text" id="estado" name="estado" required>
+                </fieldset>
+
+                <fieldset>
+                    <legend><i class="fas fa-heart"></i> Preferências</legend>
+                    
+                    <label for="sabores-pref">Quais sabores você prefere?</label>
+                    <select id="sabores-pref" name="sabores-pref" multiple size="4">
+                        <option value="baunilha">Baunilha</option>
+                        <option value="chocolate">Chocolate</option>
+                        <option value="redvelvet">Red Velvet</option>
+                        <option value="limao">Limão</option>
+                        <option value="outros">Outros Sabores</option>
+                    </select>
+                    <small>Dica: Segure **Ctrl** ou **Cmd** para selecionar múltiplos sabores.</small>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="newsletter" name="newsletter" value="sim" checked>
+                        <label for="newsletter">Desejo receber a newsletter com novidades e promoções.</label>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="contraste" name="contraste" value="sim">
+                        <label for="contraste">Ativar modo de alto contraste (para acessibilidade).</label>
+                    </div>
+
+                </fieldset>
+                
+                <button type="submit" class="submit-btn"><i class="fas fa-check-circle"></i> Cadastrar Cliente</button>
+            </form>
+        </div>
+    </main>
+</body>
+</html>
