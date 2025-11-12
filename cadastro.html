@@ -108,6 +108,7 @@
             font-weight: 600;
             color: #333;
         }
+        /* A label do nome terá a margem ajustada pelo #nome-container */
 
         input[type="text"], 
         input[type="email"], 
@@ -188,6 +189,32 @@
             margin-left: 5px;
         }
 
+        /* ESTILOS ADICIONAIS PARA MINIATURA DA FOTO */
+        #nome-container {
+            display: flex;
+            align-items: center; /* Alinha no centro vertical */
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        #nome-container > div {
+            flex-grow: 1; 
+        }
+
+        /* Ajuste na label do nome para que não tenha margem superior indesejada dentro do novo div */
+        #nome-container label {
+            margin-top: 0;
+        }
+        
+        #foto-miniatura {
+            width: 120px; /* Tamanho da miniatura */
+            height: 120px;
+            border-radius: 50%; /* Transforma em círculo */
+            object-fit: cover; /* Garante que a imagem preencha o espaço sem distorcer */
+            border: 2px solid #e91e63; /* Borda rosa forte (cor dos títulos) */
+        }
+
+
         /* Responsividade */
         @media (max-width: 600px) {
             .form-container {
@@ -199,6 +226,12 @@
             }
             .field-group > div {
                 width: 100%;
+            }
+            /* Ajuste para mobile para o container do nome */
+            #nome-container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
             }
         }
     </style>
@@ -220,8 +253,13 @@
                 <fieldset>
                     <legend><i class="fas fa-user"></i> Informações Pessoais</legend>
                     
-                    <label for="nome">Nome Completo:</label>
-                    <input type="text" id="nome" name="nome" required>
+                    <div id="nome-container">
+                        <div>
+                            <label for="nome">Nome Completo:</label>
+                            <input type="text" id="nome" name="nome" required>
+                        </div>
+                        <img id="foto-miniatura" src="" alt="Miniatura da foto de perfil" style="display: none;">
+                    </div>
 
                     <label for="email">Email:</label>
                     <input type="email" id="email" name="email" required>
@@ -289,5 +327,33 @@
             </form>
         </div>
     </main>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const fotoInput = document.getElementById('foto');
+            const fotoMiniatura = document.getElementById('foto-miniatura');
+            
+            // Corrige possível problema de margem no input[type="file"]
+            fotoInput.style.marginTop = '5px'; 
+            
+            fotoInput.addEventListener('change', function(event) {
+                const arquivo = event.target.files[0];
+                
+                if (arquivo) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        fotoMiniatura.src = e.target.result;
+                        fotoMiniatura.style.display = 'block'; // Mostra a miniatura
+                    };
+                    
+                    reader.readAsDataURL(arquivo); // Lê o arquivo como URL de dados (base64)
+                } else {
+                    fotoMiniatura.src = '';
+                    fotoMiniatura.style.display = 'none'; // Esconde se nenhum arquivo for selecionado
+                }
+            });
+        });
+    </script>
 </body>
 </html>

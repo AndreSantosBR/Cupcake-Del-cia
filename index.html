@@ -96,23 +96,81 @@
             font-size: 1.1em;
             font-weight: 600;
             color: #333;
-            margin-bottom: 20px;
+            margin-bottom: 15px; /* Reduz margem */
         }
 
+        .card-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px; /* Espaçamento entre os botões */
+        }
+        
         .cupcake-card button {
-            background-color: #4CAF50;
-            color: white;
+            width: 100%; /* Botão ocupa a largura total do container */
             border: none;
             padding: 10px 20px;
             font-size: 1em;
             cursor: pointer;
             border-radius: 8px;
             transition: background-color 0.3s;
+            color: white;
         }
 
-        .cupcake-card button:hover {
+        /* Estilo do Botão de Adicionar */
+        .add-btn {
+            background-color: #4CAF50;
+        }
+        .add-btn:hover {
             background-color: #45a049;
         }
+
+        /* Estilo do Novo Botão de Ingredientes */
+        .ingredientes-btn {
+            background-color: #ff8a80; /* Cor do header */
+        }
+        .ingredientes-btn:hover {
+            background-color: #f77066;
+        }
+
+        /* INÍCIO: ESTILOS PARA OS NOVOS CHECKBOXES */
+        .checkbox-options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-top: 1px solid #ffcdd2;
+            border-bottom: 1px solid #ffcdd2;
+            margin: 0;
+            font-size: 0.85em;
+        }
+        
+        .checkbox-options label {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .checkbox-options .option-group {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .checkbox-options input[type="checkbox"] {
+            accent-color: #e91e63;
+            cursor: pointer;
+        }
+
+        .checkbox-options > label:first-child {
+            width: 100%; /* Label "Opções:" ocupa a linha inteira */
+            text-align: center;
+            font-weight: bold;
+            color: #e91e63;
+            margin-bottom: 5px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #ffcdd2;
+        }
+        /* FIM: ESTILOS PARA OS NOVOS CHECKBOXES */
 
         /* ------------------ ESTILOS DO MODAL DO CARRINHO (SIDEBAR) ------------------ */
 
@@ -343,6 +401,7 @@
             background-color: #f77066;
         }
 
+
         /* Responsividade para Desktop */
         @media (min-width: 600px) {
             .carrinho-modal.aberto {
@@ -435,17 +494,18 @@
     </div>
 
     <script>
-        // Dados dos Cupcakes
-        // URLs de placeholder para garantir que o projeto funcione sem os arquivos .jpg
+        // Dados dos Cupcakes (Incluindo os Ingredientes)
         const produtos = [
-    // Se o arquivo baunilha.jpg está na mesma pasta que o index.html, basta usar o nome do arquivo.
-    { id: 1, nome: "Cupcake de Baunilha", preco: 7.50, imagem: "baunilha.jpg" },
-    { id: 2, nome: "Cupcake de Chocolate", preco: 8.00, imagem: "chocolate.jpg" },
-    { id: 3, nome: "Cupcake Red Velvet", preco: 9.50, imagem: "redvelvet.jpg" },
-    { id: 4, nome: "Cupcake de Limão", preco: 7.00, imagem: "limao.jpg" }
-];
+            { id: 1, nome: "Cupcake de Baunilha", preco: 7.50, imagem: "baunilha.jpg", ingredientes: "Farinha de trigo, açúcar, ovos, manteiga, leite, extrato de baunilha, fermento, finalizado com cobertura de buttercream e fava de baunilha." },
+            { id: 2, nome: "Cupcake de Chocolate", preco: 8.00, imagem: "chocolate.jpg", ingredientes: "Farinha de trigo, açúcar mascavo, cacau em pó, ovos, óleo vegetal, leite, bicarbonato, finalizado com ganache de chocolate, raspas e morango banhado." },
+            { id: 3, nome: "Cupcake Red Velvet", preco: 9.50, imagem: "redvelvet.jpg", ingredientes: "Farinha de trigo, cacau, açúcar, buttermilk, corante vermelho, vinagre, finalizado com autêntico cream cheese frosting e migalhas de bolo." },
+            { id: 4, nome: "Cupcake de Limão", preco: 7.00, imagem: "limao.jpg", ingredientes: "Farinha de trigo, açúcar, ovos, raspas e suco de limão siciliano, iogurte, finalizado com merengue de limão, raspas de limão e folha de hortelã." }
+        ];
 
         // Estado do Carrinho: Armazenaremos IDs e quantidades
+        // NOTA: Para implementar as opções corretamente, a chave do carrinho 
+        // deveria ser um ID composto (produtoId + opcoes), mas para este escopo,
+        // focaremos na estrutura visual.
         let carrinho = {}; // Ex: { 1: 2, 3: 1 } -> 2x Baunilha, 1x Red Velvet
 
         // Elementos da UI
@@ -481,6 +541,7 @@
 
         /**
          * Renderiza o cartão de um cupcake na página principal.
+         * Adicionado: Opções de Checkbox e chamada para adicionarAoCarrinhoComOpcoes.
          * @param {object} produto - O objeto do produto.
          */
         function criarCardProduto(produto) {
@@ -490,7 +551,30 @@
                 <img src="${produto.imagem}" alt="${produto.nome}" class="cupcake-img">
                 <h3>${produto.nome}</h3>
                 <p>R$ ${produto.preco.toFixed(2)}</p>
-                <button onclick="adicionarAoCarrinho(${produto.id})">Adicionar ao Carrinho</button>
+                <div class="card-actions">
+                    <button class="ingredientes-btn" onclick="mostrarIngredientes(${produto.id})">
+                        <i class="fas fa-info-circle"></i> Ver Ingredientes
+                    </button>
+                    
+                    <div class="checkbox-options">
+                        <label>Opções:</label>
+                        <div class="option-group">
+                            <input type="checkbox" id="gluten-free-${produto.id}" name="option-sem-gluten-${produto.id}" value="S/Glúten">
+                            <label for="gluten-free-${produto.id}" title="Sem Glúten">S/Glúten</label>
+                        </div>
+                        <div class="option-group">
+                            <input type="checkbox" id="diet-${produto.id}" name="option-diet-${produto.id}" value="Diet">
+                            <label for="diet-${produto.id}" title="Diet">Diet</label>
+                        </div>
+                        <div class="option-group">
+                            <input type="checkbox" id="vegano-${produto.id}" name="option-vegano-${produto.id}" value="Vegano">
+                            <label for="vegano-${produto.id}" title="Vegano">Vegano</label>
+                        </div>
+                    </div>
+                    <button class="add-btn" onclick="adicionarAoCarrinhoComOpcoes(event, ${produto.id})">
+                        <i class="fas fa-cart-plus"></i> Adicionar ao Carrinho
+                    </button>
+                </div>
             `;
             produtosContainer.appendChild(card);
         }
@@ -583,7 +667,48 @@
         // ---------------------- FUNÇÕES DE AÇÃO ----------------------
 
         /**
-         * Adiciona uma unidade de um produto ao carrinho.
+         * Exibe os ingredientes de um produto em um alerta.
+         * @param {number} produtoId - ID do produto.
+         */
+        function mostrarIngredientes(produtoId) {
+            const produto = produtos.find(p => p.id === produtoId);
+            if (produto) {
+                alert(`
+                    🧁 Ingredientes do ${produto.nome}: 
+                    
+                    ${produto.ingredientes}
+                    
+                    Alergênicos: Contém glúten, ovos e leite. Pode conter traços de nozes.
+                `);
+            }
+        }
+
+        /**
+         * NOVO: Adiciona uma unidade de um produto ao carrinho, lendo as opções selecionadas.
+         * Esta função é chamada apenas pelo botão da lista de produtos.
+         * @param {Event} event - O objeto evento (necessário para encontrar o cartão).
+         * @param {number} produtoId - ID do produto.
+         */
+        function adicionarAoCarrinhoComOpcoes(event, produtoId) {
+            // Encontra o card pai (cupcake-card) para limitar a busca de checkboxes
+            const card = event.target.closest('.cupcake-card');
+            
+            // Lê as opções selecionadas (apenas para demonstração no console)
+            const opcoesSelecionadas = Array.from(card.querySelectorAll('.checkbox-options input:checked'))
+                                           .map(checkbox => checkbox.value);
+            
+            console.log(`Produto ${produtoId} adicionado com opções: ${opcoesSelecionadas.join(', ')}`);
+            // NOTA: Para um carrinho funcional, o item adicionado aqui precisaria 
+            // de um ID exclusivo (Produto + Opções) para ser tratado separadamente.
+            
+            // Lógica de adição ao carrinho (mantida a original)
+            carrinho[produtoId] = (carrinho[produtoId] || 0) + 1;
+            atualizarTotais();
+            renderizarItensCarrinho();
+        }
+
+        /**
+         * Adiciona uma unidade de um produto ao carrinho (usada pelos botões +/- do modal).
          * @param {number} produtoId - ID do produto.
          */
         function adicionarAoCarrinho(produtoId) {
