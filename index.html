@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cupcake Delícia - Loja Online</title>
-    <!-- Adicionando Font Awesome para ícones -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     
     <style>
@@ -283,6 +282,66 @@
             background-color: #f06292;
             cursor: not-allowed;
         }
+        
+        /* Adicionando estilos para o formulário de Checkout */
+        .escondido {
+            display: none !important;
+        }
+
+        .checkout-view {
+            padding: 10px;
+            flex-grow: 1; /* Permite que o checkout view use o espaço da lista */
+            overflow-y: auto;
+        }
+
+        .checkout-view h3 {
+            color: #e91e63;
+            font-size: 1.1em;
+            margin: 20px 0 10px 0;
+            padding-top: 10px;
+            border-top: 1px solid #ffcdd2;
+        }
+        
+        .checkout-view h3:first-of-type {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .opcao-frete, .opcao-pagamento {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 10px;
+            border: 1px solid #ffcdd2;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .opcao-frete:hover, .opcao-pagamento:hover {
+            background-color: #fff0f5;
+        }
+
+        .opcao-frete input[type="radio"], .opcao-pagamento input[type="radio"] {
+            margin-right: 10px;
+            accent-color: #e91e63; /* Destaca o radio button */
+            cursor: pointer;
+        }
+
+        .opcao-frete label, .opcao-pagamento label {
+            flex-grow: 1;
+            margin: 0;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        
+        .modal-footer .voltar-btn {
+            background-color: #ff8a80; /* Cor de retorno */
+            margin-bottom: 10px;
+        }
+        .modal-footer .voltar-btn:hover {
+            background-color: #f77066;
+        }
 
         /* Responsividade para Desktop */
         @media (min-width: 600px) {
@@ -309,28 +368,68 @@
     </header>
 
     <main id="produtos">
-        <!-- Os produtos serão adicionados aqui pelo JavaScript -->
-    </main>
+        </main>
 
-    <!-- Modal do Carrinho (Sidebar) -->
     <div id="carrinho-modal" class="carrinho-modal">
         <div class="modal-conteudo">
             <div class="modal-header">
-                <h2>Seu Carrinho</h2>
+                <h2 id="modal-titulo">Seu Carrinho</h2>
                 <button id="fechar-carrinho" class="fechar-btn">&times;</button>
             </div>
             
-            <!-- Lista de itens do carrinho -->
-            <div id="itens-carrinho" class="lista-itens">
-                <p class="carrinho-vazio">Seu carrinho está vazio.</p>
+            <div id="carrinho-view">
+                <div id="itens-carrinho" class="lista-itens">
+                    <p class="carrinho-vazio">Seu carrinho está vazio.</p>
+                </div>
+                
+                <div class="modal-footer">
+                    <div class="carrinho-resumo">
+                        <p>Subtotal: R$ <span id="subtotal-carrinho">0.00</span></p>
+                        <p class="total-final">Total: R$ <span id="total-final-carrinho">0.00</span></p>
+                    </div>
+                    <button id="avancar-checkout-btn" class="finalizar-btn" disabled>Finalizar Compra</button>
+                </div>
             </div>
             
-            <div class="modal-footer">
-                <div class="carrinho-resumo">
-                    <p>Subtotal: R$ <span id="subtotal-carrinho">0.00</span></p>
-                    <p class="total-final">Total: R$ <span id="total-final-carrinho">0.00</span></p>
-                </div>
-                <button class="finalizar-btn" disabled>Finalizar Compra</button>
+            <div id="checkout-view" class="checkout-view escondido">
+                <form id="checkout-form">
+                    
+                    <h3><i class="fas fa-shipping-fast"></i> Opções de Entrega</h3>
+                    <div class="opcao-frete">
+                        <input type="radio" id="entrega" name="frete" value="5.00" checked>
+                        <label for="entrega">Entrega (Custo: R$ 5,00)</label>
+                    </div>
+                    <div class="opcao-frete">
+                        <input type="radio" id="retirada" name="frete" value="0.00">
+                        <label for="retirada">Retirada (Grátis)</label>
+                    </div>
+                    
+                    <div class="divisor"></div>
+
+                    <h3><i class="fas fa-credit-card"></i> Formas de Pagamento</h3>
+                    <div class="opcao-pagamento">
+                        <input type="radio" id="cartao-credito" name="pagamento" value="credito" required checked>
+                        <label for="cartao-credito">Cartão de Crédito</label>
+                    </div>
+                    <div class="opcao-pagamento">
+                        <input type="radio" id="cartao-debito" name="pagamento" value="debito">
+                        <label for="cartao-debito">Cartão de Débito</label>
+                    </div>
+                    <div class="opcao-pagamento">
+                        <input type="radio" id="pix" name="pagamento" value="pix">
+                        <label for="pix">Pix</label>
+                    </div>
+
+                    <div class="modal-footer">
+                        <div class="carrinho-resumo">
+                            <p>Subtotal: R$ <span id="subtotal-checkout">0.00</span></p>
+                            <p>Frete: R$ <span id="frete-checkout">5.00</span></p>
+                            <p class="total-final">Total a Pagar: R$ <span id="total-final-checkout">0.00</span></p>
+                        </div>
+                        <button type="button" id="voltar-carrinho-btn" class="finalizar-btn voltar-btn"><i class="fas fa-arrow-left"></i> Voltar ao Carrinho</button>
+                        <button type="submit" class="finalizar-btn"><i class="fas fa-money-check-alt"></i> Confirmar Pedido</button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
@@ -359,7 +458,24 @@
         const itensCarrinhoDiv = document.getElementById('itens-carrinho');
         const subtotalCarrinhoSpan = document.getElementById('subtotal-carrinho');
         const totalFinalCarrinhoSpan = document.getElementById('total-final-carrinho');
-        const finalizarBtn = document.querySelector('.finalizar-btn');
+        
+        // Elementos de Checkout
+        const carrinhoView = document.getElementById('carrinho-view');
+        const checkoutView = document.getElementById('checkout-view');
+        const avancarCheckoutBtn = document.getElementById('avancar-checkout-btn');
+        const voltarCarrinhoBtn = document.getElementById('voltar-carrinho-btn');
+        const checkoutForm = document.getElementById('checkout-form');
+        const modalTitulo = document.getElementById('modal-titulo');
+
+        const subtotalCheckoutSpan = document.getElementById('subtotal-checkout');
+        const freteCheckoutSpan = document.getElementById('frete-checkout');
+        const totalFinalCheckoutSpan = document.getElementById('total-final-checkout');
+        const freteOptions = document.querySelectorAll('input[name="frete"]');
+        
+        // Estado de Frete
+        const CUSTO_ENTREGA = 5.00;
+        let custoFrete = CUSTO_ENTREGA; // Valor inicial do frete (Entrega)
+
 
         // ---------------------- FUNÇÕES DE RENDERIZAÇÃO ----------------------
 
@@ -389,11 +505,11 @@
 
             if (itensEmEstoque === 0) {
                 itensCarrinhoDiv.innerHTML = '<p class="carrinho-vazio">Seu carrinho está vazio.</p>';
-                finalizarBtn.disabled = true;
+                avancarCheckoutBtn.disabled = true;
                 return;
             }
             
-            finalizarBtn.disabled = false;
+            avancarCheckoutBtn.disabled = false;
 
             Object.keys(carrinho).forEach(produtoIdStr => {
                 const produtoId = parseInt(produtoIdStr);
@@ -412,7 +528,6 @@
                             <p>Qtd: ${quantidade} x R$ ${produto.preco.toFixed(2)}</p>
                             <p class="item-total">Total: R$ ${subtotal.toFixed(2)}</p>
                         </div>
-                        <!-- Botões de Ação -->
                         <div class="item-acoes">
                             <button class="remover-btn-unidade" onclick="removerUnidade(${produtoId})" title="Remover Unidade"><i class="fas fa-minus"></i></button>
                             <button class="adicionar-btn-unidade" onclick="adicionarAoCarrinho(${produtoId})" title="Adicionar Unidade"><i class="fas fa-plus"></i></button>
@@ -425,11 +540,11 @@
         }
 
         /**
-         * Calcula e atualiza os totais no header e no modal.
+         * Calcula e atualiza os totais no header, no modal do carrinho e no checkout.
          */
         function atualizarTotais() {
             let totalItens = 0;
-            let valorTotal = 0;
+            let valorSubtotal = 0;
 
             Object.keys(carrinho).forEach(id => {
                 const produtoId = parseInt(id);
@@ -437,18 +552,32 @@
                 const produto = produtos.find(p => p.id === produtoId);
 
                 if (produto) {
-                    valorTotal += produto.preco * quantidade;
+                    valorSubtotal += produto.preco * quantidade;
                     totalItens += quantidade;
                 }
             });
+            
+            const valorTotalAPagar = valorSubtotal + custoFrete; // Novo cálculo com frete
 
             // Atualiza o Header
             contadorCarrinhoSpan.textContent = totalItens;
-            totalCarrinhoSpan.textContent = valorTotal.toFixed(2);
+            totalCarrinhoSpan.textContent = valorTotalAPagar.toFixed(2);
             
-            // Atualiza o Modal
-            subtotalCarrinhoSpan.textContent = valorTotal.toFixed(2);
-            totalFinalCarrinhoSpan.textContent = valorTotal.toFixed(2);
+            // Atualiza o Modal Carrinho
+            subtotalCarrinhoSpan.textContent = valorSubtotal.toFixed(2);
+            totalFinalCarrinhoSpan.textContent = valorTotalAPagar.toFixed(2); 
+            
+            // Habilita/Desabilita botão de Finalizar Compra
+            if (totalItens > 0) {
+                avancarCheckoutBtn.disabled = false;
+            } else {
+                avancarCheckoutBtn.disabled = true;
+            }
+            
+            // Atualiza o Modal Checkout
+            subtotalCheckoutSpan.textContent = valorSubtotal.toFixed(2);
+            freteCheckoutSpan.textContent = custoFrete.toFixed(2);
+            totalFinalCheckoutSpan.textContent = valorTotalAPagar.toFixed(2);
         }
 
         // ---------------------- FUNÇÕES DE AÇÃO ----------------------
@@ -488,14 +617,80 @@
             renderizarItensCarrinho();
         }
 
-        // ---------------------- FUNÇÕES DE MODAL ----------------------
+        // ---------------------- FUNÇÕES DE NAVEGAÇÃO DO MODAL ----------------------
 
         function abrirCarrinho() {
             carrinhoModal.classList.add('aberto');
+            // Garante que o usuário sempre comece na view do carrinho
+            mostrarViewCarrinho();
         }
 
         function fecharCarrinho() {
             carrinhoModal.classList.remove('aberto');
+        }
+        
+        function mostrarViewCarrinho() {
+            carrinhoView.classList.remove('escondido');
+            checkoutView.classList.add('escondido');
+            modalTitulo.textContent = 'Seu Carrinho';
+            // Garante que os totais e a lista de itens estão corretos
+            atualizarTotais(); 
+            renderizarItensCarrinho();
+        }
+        
+        function passarParaCheckout() {
+            // Se o carrinho estiver vazio, não permite o checkout
+            if (Object.keys(carrinho).length === 0) {
+                 alert('Seu carrinho está vazio!');
+                 return;
+            }
+            
+            carrinhoView.classList.add('escondido');
+            checkoutView.classList.remove('escondido');
+            modalTitulo.textContent = 'Finalizar Pedido';
+            atualizarTotais(); // Recalcula totais para o checkout view
+        }
+        
+        /**
+         * Atualiza o custo do frete com base na seleção do usuário.
+         */
+        function atualizarCustoFrete() {
+            const freteSelecionado = document.querySelector('input[name="frete"]:checked');
+            custoFrete = parseFloat(freteSelecionado.value);
+            atualizarTotais();
+        }
+        
+        /**
+         * Simula a finalização do pedido e exibe uma mensagem de sucesso.
+         */
+        function finalizarPedido(event) {
+            event.preventDefault(); // Impede o envio do formulário (para demonstração)
+            
+            const freteSelecionado = document.querySelector('input[name="frete"]:checked').id === 'entrega' ? 'Entrega' : 'Retirada';
+            // Obtém o texto do label do pagamento selecionado
+            const pagamentoSelecionado = document.querySelector('input[name="pagamento"]:checked').labels[0].textContent;
+            const totalAPagar = totalFinalCheckoutSpan.textContent;
+            
+            alert(`
+                Pedido Finalizado com Sucesso! 🥳
+                
+                Método de Entrega: ${freteSelecionado} (R$ ${custoFrete.toFixed(2)})
+                Forma de Pagamento: ${pagamentoSelecionado}
+                Total a Pagar: R$ ${totalAPagar}
+                
+                Obrigado por comprar na Cupcake Delícia!
+            `);
+            
+            // Limpa o carrinho e fecha o modal
+            carrinho = {};
+            custoFrete = CUSTO_ENTREGA; // Reseta o frete para o padrão
+            // Garante que a opção de frete "Entrega" esteja marcada
+            document.getElementById('entrega').checked = true; 
+            
+            atualizarTotais();
+            renderizarItensCarrinho();
+            fecharCarrinho();
+            mostrarViewCarrinho(); // Volta para a view do carrinho
         }
 
         // ---------------------- INICIALIZAÇÃO ----------------------
@@ -507,6 +702,16 @@
             // Adiciona Listeners para abrir/fechar o modal
             abrirCarrinhoBtn.addEventListener('click', abrirCarrinho);
             fecharCarrinhoBtn.addEventListener('click', fecharCarrinho);
+            
+            // Adiciona Listeners de Navegação no Modal (Passos)
+            avancarCheckoutBtn.addEventListener('click', passarParaCheckout);
+            voltarCarrinhoBtn.addEventListener('click', mostrarViewCarrinho);
+            
+            // Adiciona Listeners para o formulário de Checkout
+            freteOptions.forEach(radio => {
+                radio.addEventListener('change', atualizarCustoFrete);
+            });
+            checkoutForm.addEventListener('submit', finalizarPedido);
             
             // Opcional: Fechar o modal clicando fora dele
             window.addEventListener('click', (event) => {
